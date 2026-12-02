@@ -1,8 +1,8 @@
 # FinanzMission – Lernkurs Finanzierungsarten
 
-**Version 1.1 · 02.12.2026 · Klasse 13, Leistungskurs Wirtschaft**
+**Version 1.2 · 02.12.2026 · Klasse 13, Leistungskurs Wirtschaft**
 
-Ein responsiver Lernkurs für Netlify mit 96 Aufgaben, darunter 88 reguläre Aufgaben (inkl. 12 Testaufgaben) und 8 Bonusaufgaben. Ohne externe Datenbank, ohne Supabase und ohne allgemeine AUTH-Variable. Die Aufgaben sind ohne Anmeldung vollständig nutzbar.
+Ein responsiver Lernkurs für Netlify mit 112 Aufgaben, darunter 104 reguläre Aufgaben (inkl. 12 Testaufgaben) und 8 Bonusaufgaben. Ohne externe Datenbank, ohne Supabase und ohne allgemeine AUTH-Variable. Die Aufgaben sind ohne Anmeldung vollständig nutzbar.
 
 ## 1. Veröffentlichung auf GitHub und Netlify
 
@@ -30,9 +30,9 @@ Netlify-Referenzen:
 
 **Wichtig:** Verwenden Sie für reale Schülerkonten erst die Produktiv-URL, nachdem Sie die unten aufgeführte Abnahme durchgeführt und die Datenschutzinformationen der Schule ergänzt haben. Netlify-Kontingente und Kosten richten sich nach dem gewählten Tarif; Functions und Blob-Speicher können bei intensiver Nutzung Kontingente beanspruchen.
 
-## Aktualisierung eines bestehenden Projekts (Version 1.1)
+## Aktualisierung eines bestehenden Projekts (Version 1.2)
 
-Ersetzen Sie die Projektdateien im bestehenden GitHub-Repository durch diese Version und lösen Sie ein neues Netlify-Deployment aus. Die Variable `TEACHER_CODE` und der Blob-Speicher `finanzmission-v1` bleiben unverändert. Kein SQL und kein Datenbank-Reset nötig. Bei vorhandenen Lernständen werden fünf fachlich geänderte Aufgaben erneut geöffnet (c1-2, c5-8, c7-7, c9-1, c9-12); die bisherigen Eingaben, bereits verdienten XP und Gegenstände bleiben erhalten. Die zwei erweiterten Zuordnungsaufgaben erhalten zusätzliche leere Felder. Ein Hinweis fordert zur erneuten Prüfung auf. Alle übrigen Aufgaben behalten ihre IDs und Lernstände. Bei gleichzeitiger Nutzung bitte alle Browser nach dem Deploy neu laden. Die Migration wurde lokal mit Testdaten geprüft. Die aktualisierte Matrix, Zuordnungsfelder, Antwortprüfung, Abschlusstest und Glossar wurden außerdem mit simulierter Gastansicht in Chromium überprüft. Ein produktiver Datenbankzugriff wurde nicht durchgeführt.
+Ersetzen Sie die Projektdateien im bestehenden GitHub-Repository durch diese Version und lösen Sie ein neues Netlify-Deployment aus. Die Variable `TEACHER_CODE` und der Blob-Speicher `finanzmission-v1` bleiben unverändert. Kein SQL und kein Datenbank-Reset nötig. Alle 96 bisherigen Aufgaben behalten ihre IDs, Inhalte und XP-Werte. Die neue Version ergänzt 16 Aufgaben und fasst neun Kapitel zu fünf Kapiteln zusammen. Die bisherigen Antworten, XP, Gegenstände und Selbsteinschätzungen bleiben erhalten; die Fortschrittsquote kann wegen der zusätzlichen Aufgaben sinken. Alte Kapitel-Links werden den neuen Kapiteln zugeordnet. Beim direkten Update von Version 1.0 greift weiterhin die fachliche Migration aus Version 1.1: Fünf geänderte Aufgaben (c1-2, c5-8, c7-7, c9-1, c9-12) werden erneut geöffnet, bisherige XP bleiben erhalten. Nach dem Deploy alle geöffneten Browser neu laden. Die lokale API verwendet für Tests einen simulierten Blob-Speicher.
 
 ## 2. Unterricht und Zugang
 
@@ -45,20 +45,18 @@ Ersetzen Sie die Projektdateien im bestehenden GitHub-Repository durch diese Ver
 
 ## 3. Kursaufbau
 
-| Mission | Schwerpunkt | Reguläre Aufgaben | Bonus |
+| Kapitel | Schwerpunkt | Reguläre Aufgaben | Bonus |
 |---|---|---:|---:|
-| 1 | Einordnung nach Kapitalherkunft, Eigen-/Fremdfinanzierung und Kapitalfreisetzung | 8 | 1 |
-| 2 | Kreditfinanzierung und Sonderformen | 12 | 1 |
-| 3 | Beteiligungsfinanzierung | 8 | 1 |
-| 4 | Offene und stille Selbstfinanzierung | 8 | 1 |
-| 5 | Abschreibungsrückflüsse und Vermögensumschichtung | 8 | 1 |
-| 6 | Rückstellungsfinanzierung | 8 | 1 |
-| 7 | Finanzierungsentscheidungen und Zielkonflikte | 16 | 1 |
-| 8 | Rechtliche Grundlagen der AG | 8 | 1 |
-| 9 | Abschlusstest | 12 | – |
-| **Gesamt** | | **88** | **8** |
+| 1 | Grundlagen und Fallzuordnung | 8 | 1 |
+| 2 | Außenfinanzierung: Kredit, Beteiligung, Sonderformen und AG-Recht | 32 | 3 |
+| 3 | Innenfinanzierung und Kapitalfreisetzung | 28 | 3 |
+| 4 | Finanzierungsentscheidungen beurteilen | 24 | 1 |
+| 5 | Abschlusstest | 12 | – |
+| **Gesamt** | | **104** | **8** |
 
-Die Verteilung der regulären Aufgaben ist AFB I: 22 (25 %), AFB II: 44 (50 %), AFB III: 22 (25 %). Je Mission mindestens zwei reguläre Aufgaben pro AFB; Bonus nur AFB II/III. Die Verteilung steht ausschließlich hier, nicht in der Schüleransicht. Einzelne Aufgaben sind mit ihrem AFB gekennzeichnet.
+Die Verteilung der regulären Aufgaben ist AFB I: 26 (25 %), AFB II: 52 (50 %), AFB III: 26 (25 %). Je Kapitel mindestens zwei reguläre Aufgaben pro AFB; Bonus nur AFB II/III. Die Verteilung steht ausschließlich hier, nicht in der Schüleransicht. Einzelne Aufgaben sind mit ihrem AFB gekennzeichnet.
+
+Die Aufgaben stehen im Vordergrund. Aufklappbare Trainingsblöcke erleichtern die Orientierung innerhalb der fünf Kapitel; die Theorie ist je Block bei Bedarf abrufbar. Die sechs Schieberegler-Simulationen wurden entfernt. Das anklickbare Schaubild zur Systematik und die statischen Ablaufdiagramme bleiben erhalten. Die 16 neuen Aufgaben erweitern Fallzuordnungen, Auswahlentscheidungen und begründete Beurteilungen; die Startseite bietet einen Direktzugang zum Entscheidungstraining.
 
 Roter Faden: fiktive UrbanVolt AG in Leipzig (E-Bike-Reparaturstationen und Ladeboxen). Aufgaben mit klaren Rahmenbedingungen haben automatisch überprüfbare Lösungen; Beurteilungen mit mehreren vertretbaren Alternativen werden als Freitext selbst bewertet. Die Musterlösungen bleiben bis zur Bestätigung verborgen. Die Lösungsschlüssel liegen im Browser, weil der Kurs auch im Gastbetrieb funktionieren soll. Daher ist der Abschlusstest ein Lern- und Selbstkontrolltest, keine manipulationssichere Klausur.
 
@@ -103,7 +101,7 @@ node tests/local-preview.mjs
 
 Die Vorschau öffnet sich unter `http://localhost:8765`. Der **ausschließlich lokale** Testcode lautet `LocalPreview-Teacher-42`. Daten dieser Vorschau sind flüchtig (nur RAM), werden beim Beenden gelöscht und gehören nicht in den Schulbetrieb. Für eine rein statische Vorschau im Gastmodus kann alternativ `npm run preview` verwendet werden, wenn Python 3 installiert ist.
 
-Die Inhaltsprüfung validiert 96 eindeutige Aufgaben, den AFB-Schlüssel, mindestens zwei Aufgaben je AFB und Kapitel, Musterlösungen und die automatischen Lösungsschlüssel. Die API-Tests verwenden einen nachgebildeten Blob-Speicher und prüfen u. a. Registrierung, Login, zweiten Gerätezugang, Fortschritt, Versionskonflikt, Klassentrennung, Lehrerberechtigungen, Reset, Passwortwechsel und Löschung. Ein zusätzlicher Chromium-Test der Oberfläche mit lokal eingefügtem Frontend und simuliertem Gastzugang prüfte u. a. automatische Lösung, Zuordnung, Selbstbewertung, Checkliste, Rechenaufgabe, Regler, PDF-Inhalt und mobile Breite. Die native Safari-/iOS-Darstellung, realer Netlify-Blob-Dienst sowie Produktions-Deploy und System-PDF-Dialog konnten in der Erstellungsumgebung nicht Ende-zu-Ende getestet werden. Die NPM-Registry war aus der Erstellungsumgebung nicht erreichbar; die Netlify-Bibliothek ist auf die verifizierte Version 11.1.12 festgelegt, eine Paketinstallation und Lockdatei waren nicht möglich. Netlify installiert die Abhängigkeit beim Deploy.
+Die Inhaltsprüfung validiert 112 eindeutige Aufgaben, den AFB-Schlüssel, mindestens zwei Aufgaben je AFB und Kapitel, Musterlösungen und die automatischen Lösungsschlüssel. Die API-Tests verwenden einen nachgebildeten Blob-Speicher und prüfen u. a. Registrierung, Login, zweiten Gerätezugang, Fortschritt, Versionskonflikt, Klassentrennung, Lehrerberechtigungen, Reset, Passwortwechsel und Löschung. Die automatisierten Tests und der Build wurden für Version 1.2 erfolgreich ausgeführt. Eine erneute interaktive Browserprüfung konnte wegen einer Zugriffsblockade der lokalen Browserumgebung nicht durchgeführt werden. Native Safari-/iOS-Darstellung, realer Netlify-Blob-Dienst, Produktions-Deploy und System-PDF-Dialog konnten nicht Ende-zu-Ende getestet werden. Die NPM-Registry war aus der Erstellungsumgebung nicht erreichbar; die Netlify-Bibliothek ist auf die verifizierte Version 11.1.12 festgelegt, eine Paketinstallation und Lockdatei waren nicht möglich. Netlify installiert die Abhängigkeit beim Deploy.
 
 ## 6. Abnahme vor dem Unterricht
 
