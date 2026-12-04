@@ -175,17 +175,151 @@ const decisionCases=added('extra-entscheidung','Fallwerkstatt: auswählen und be
  free(3,'Ein regionaler Fahrradhersteller benötigt dauerhaft zusätzliches Kapital. Die Gewinne sind gering, die Einzahlungen schwanken, die Bank bietet nur einen teuren Kredit an. Ein Investor ist bereit, Eigenkapital einzubringen, verlangt aber Mitspracherechte. Beurteilen Sie beide Alternativen und geben Sie eine begründete Empfehlung.','Beteiligungsfinanzierung stärkt die dauerhafte Kapitalbasis und vermeidet festen Zins- und Tilgungsdienst; Nachteil sind mögliche zusätzliche Mitspracherechte und Gewinnansprüche. Kredit erhält die bisherigen Beteiligungsrechte, belastet bei hohen Zinsen und schwankenden Einzahlungen aber Liquidität und Stabilität. Beteiligung ist unter diesen Voraussetzungen naheliegend, sofern die Eigentümer den Einflussverlust akzeptieren. Ein anderes begründetes Urteil ist möglich.')
 ]);
 const group=(id,title,icon,lead,sections)=>({id,title,icon,lead,sections,learn:sections.flatMap(s=>s.learn),questions:sections.flatMap(s=>s.questions),bonus:sections.some(s=>s.questions.some(q=>q.bonus))});
-export const chapters=[
+// Version 1.3: retain the original catalogue for archived answers and XP.
+const previousChapters=[
  group('c1','Grundlagen und Fallzuordnung','🧭',modules[0].lead,[modules[0]]),
- group('c2','Außenfinanzierung','🏦','Trainieren Sie die Einordnung von Krediten, Beteiligungen und Sonderformen. Prüfen Sie auch die rechtlichen Grundlagen der AG.',[modules[1],modules[2],modules[7],externalCases]),
- group('c4','Innenfinanzierung und Kapitalfreisetzung','🏭','Unterscheiden Sie einbehaltene Gewinne, Rückstellungsfinanzierung und die Freisetzung bereits gebundenen Kapitals.',[modules[3],modules[5],modules[4],internalCases]),
- group('c7','Finanzierungsentscheidungen beurteilen','🎯','Wählen Sie für konkrete betriebliche Situationen passende Finanzierungsarten aus. Wägen Sie Alternativen anhand von Liquidität, Stabilität, Kosten, Kapitalbedarf und Einfluss ab.',[modules[6],decisionCases]),
- group('c9','Abschlusstest: Finanzierungsberatung','🏆',modules[8].lead,[modules[8]])
+ group('c2','Außenfinanzierung','🏦','', [modules[1],modules[2],modules[7],externalCases]),
+ group('c4','Innenfinanzierung und Kapitalfreisetzung','🏭','',[modules[3],modules[5],modules[4],internalCases]),
+ group('c7','Finanzierungsentscheidungen beurteilen','🎯','',[modules[6],decisionCases]),
+ group('c9','Abschlusstest','🏆','',[modules[8]])
 ];
-export const chapterRoute=id=>({c3:'c2',c8:'c2',c5:'c4',c6:'c4'}[id]||id);
+const originalQuestions=previousChapters.flatMap(c=>c.questions);
+const original=id=>originalQuestions.find(q=>q.id===id);
+const selected={
+ c1:['2','3','4','5','6','8'],
+ c2:['2','4','5','6','7','9','10','11','12','b'],
+ c3:['2','3','4','5','6','8','b'],
+ c8:['3','5','6','7','8'],
+ 'extra-extern':['2','3','4'],
+ c4:['3','4','5','6','8','b'],
+ c6:['2','3','4','6','8','b'],
+ c5:['1','3','4','5','6','8','b'],
+ 'extra-intern':['2','3','4'],
+ c7:['1','5','6','7','8','10','12','13','14','15','16','b'],
+ 'extra-entscheidung':['3','4','5','6','7'],
+ c9:['1','4','5','6','7','8','11','12']
+};
+// A changed answer format gets a new ID, so a saved old answer is never silently reinterpreted.
+const axisCase=(id,index,why,p)=>({...ax((p||original(id).p)+' Ordnen Sie die Kapitalherkunft und die Art der Finanzierung zu.',index,why),id:id+'-v13'});
+const caseSet=(id,p,pairs,solution)=>({...match(2,p,pairs,solution),options:axes,id:id+'-v13'});
+const replacements={
+ 'c2-4':caseSet('c2-4','Ordnen Sie jeden Fall nach Kapitalherkunft und Kapitalart ein. Achten Sie darauf, wer die Mittel bereitstellt.',[
+ ['Eine Veranstaltungsagentur darf die Rechnung für ihre Technik erst nach der Veranstaltung bezahlen.',axes[3]],
+ ['Die Bank stellt einem Verpackungsbetrieb einen vereinbarten Betrag für die vorübergehende Überziehung seines Geschäftskontos bereit.',axes[3]],
+ ['Die KION GROUP AG platziert im März 2026 Unternehmensanleihen über 500 Mio. €. Dabei nehmen Unternehmen Kapital von Anlegern auf, das zurückgezahlt werden muss.',axes[3]],
+ ['Ein Investor zahlt Geld für neu ausgegebene Aktien ein.',axes[1]]],
+ 'Die ersten drei Fälle: Außen- und Fremdfinanzierung (Kreditfinanzierung); der letzte Fall: Außen- und Eigenfinanzierung (Beteiligungsfinanzierung).'),
+ 'c2-5':axisCase('c2-5',3,'Leasing ist hier eine Sonderform der Außen- und Fremdfinanzierung: Nutzung gegen vereinbarte Raten statt Kauf.'),
+ 'c2-6':axisCase('c2-6',3,'Unechtes Factoring: Finanzierung durch einen externen Anbieter; das Ausfallrisiko bleibt beim Unternehmen.'),
+ 'c3-3':axisCase('c3-3',1,'Neue Aktien gegen Bareinlagen: Außen- und Eigenfinanzierung (Beteiligungsfinanzierung).','Die DEUTZ AG meldete am 15.09.2026 die Ausgabe von 15.263.810 neuen Aktien gegen Bareinlagen.'),
+ 'c3-5':caseSet('c3-5','Eine GmbH benötigt Geld für die Erweiterung ihrer Werkstatt. Ordnen Sie die Maßnahmen ein.',[
+ ['Eine bisherige Gesellschafterin zahlt Geld aus ihrem Privatvermögen ein.',axes[1]],['Der ausgewiesene Jahresüberschuss bleibt im Betrieb.',axes[0]],['Ein neuer Gesellschafter zahlt gegen einen Anteil Geld ein.',axes[1]],['Die Hausbank zahlt ein Darlehen aus.',axes[3]]],
+ 'Einlagen bisheriger und neuer Gesellschafter: außen/eigen. Einbehaltener Gewinn: innen/eigen. Bankdarlehen: außen/fremd.'),
+ 'extra-extern-2':caseSet('extra-extern-2','Ordnen Sie die Kapitalherkunft und die Kapitalart zu. Die Fachbegriffe in Klammern können Sie im Glossar nachschlagen.',[
+ ['Ein Lieferant gewährt Zahlungsaufschub für Waren (Lieferantenkredit).',axes[3]],['Eine Bank erlaubt die Nutzung eines vereinbarten Kreditrahmens auf dem Geschäftskonto (Kontokorrentkredit).',axes[3]],['Eine AG gibt Anleihen aus und verspricht die Rückzahlung.',axes[3]],['Die bisherigen Gesellschafter einer GmbH erhöhen ihre Einlagen.',axes[1]],['Die GmbH behält zusätzlich einen Teil ihrer Gewinne ein.',axes[0]]],
+ 'Lieferantenkredit, Kontokorrentkredit und Anleihe: außen/fremd. Einlagen: außen/eigen. Einbehaltene Gewinne: innen/eigen.'),
+ 'c4-3':axisCase('c4-3',0,'Gewinnvortrag ist offene Selbstfinanzierung: innen/eigen.'),
+ 'c4-4':axisCase('c4-4',0,'Stille Selbstfinanzierung: stille Reserven und geringerer ausgewiesener Gewinn; soweit Gewinne dadurch einbehalten werden, innen/eigen.'),
+ 'c4-6':axisCase('c4-6',0,'Gewinnrücklagen aus erwirtschafteten Gewinnen: offene Selbstfinanzierung, innen/eigen.'),
+ 'c6-3':axisCase('c6-3',2,'Rückstellungsfinanzierung: vereinnahmte Mittel können bis zur späteren Auszahlung genutzt werden, innen/fremd.'),
+ 'c6-4':axisCase('c6-4',2,'Rückstellungsfinanzierung: vereinnahmte Mittel stehen vorübergehend zur Verfügung, innen/fremd.'),
+ 'c5-3':axisCase('c5-3',4,'Verkauf zum Buchwert: Aktivtausch, kein Gewinn und kein neues Eigenkapital; innen/Kapitalfreisetzung.'),
+ 'c5-4':axisCase('c5-4',4,'Abschreibungsgegenwerte fließen über Kundenzahlungen zurück: innen/Kapitalfreisetzung, nicht Eigenfinanzierung.'),
+ 'c9-4':axisCase('c9-4',0,'Offene Selbstfinanzierung: innen/eigen.'),
+ 'c9-5':axisCase('c9-5',3,'Kreditfinanzierung: außen/fremd.'),
+ 'c9-6':axisCase('c9-6',4,'Abschreibungsfinanzierung: innen/Kapitalfreisetzung.'),
+ 'extra-entscheidung-3':{...match(2,'Ordnen Sie die vier Situationen einer geeigneten Finanzierungsart zu.',[
+ ['Ein Online-Shop überbrückt wenige Tage bis zu sicheren Kundenzahlungen. Eine Bank bietet einen kurzfristigen Kredit.',K],['Ein wachsender Betrieb braucht dauerhaft Eigenkapital; ein Investor ist bereit einzusteigen.',B],['Ein Softwarestudio nutzt bereits vereinnahmte, einbehaltene Gewinne für eine Erweiterung.',O],['Ein Veranstalter nutzt ein Fahrzeug nur für ein befristetes Projekt; Raten sind tragbar.',L]],'Kredit: kurzfristig rückführbar. Beteiligung: dauerhaftes Eigenkapital. Selbstfinanzierung: verfügbare einbehaltene Gewinne. Leasing: befristete Nutzung gegen Raten.'),id:'extra-entscheidung-3-v13'}
+};
+// Substantial recall tasks instead of obvious true/false or isolated arithmetic.
+const changed=(id,x)=>({...x,id:id+'-v13'});
+Object.assign(replacements,{
+ 'c2-9':changed('c2-9',m(1,'Welche Aussagen über die Kreditfinanzierung sind fachlich richtig? Wählen Sie alle zutreffenden Aussagen.',[
+ 'Zinsen und Tilgung sind grundsätzlich unabhängig vom Unternehmenserfolg zu leisten.','Gläubiger erhalten durch den Kredit automatisch gesellschaftsrechtliche Stimmrechte.','Eine schlechte Bonität kann die Kreditaufnahme erschweren.','Ein Darlehen erhöht unmittelbar das Eigenkapital.','Kreditverträge können den Handlungsspielraum des Unternehmens einschränken.'],[
+ 'Zinsen und Tilgung sind grundsätzlich unabhängig vom Unternehmenserfolg zu leisten.','Eine schlechte Bonität kann die Kreditaufnahme erschweren.','Kreditverträge können den Handlungsspielraum des Unternehmens einschränken.'],'Kreditfinanzierung: Rückzahlung und meist Zinsen, Bonitätsabhängigkeit, mögliche Vertragsauflagen; keine automatische Beteiligung und kein neues Eigenkapital.')),
+ 'c4-5':changed('c4-5',m(1,'Welche Merkmale unterscheiden offene und stille Selbstfinanzierung? Wählen Sie alle zutreffenden Aussagen.',[
+ 'Gewinnrücklagen sind in der Bilanz ausgewiesen.','Stille Reserven sind nicht unmittelbar aus der Bilanz ersichtlich.','Beide Formen erfordern eine neue Einlage von Gesellschaftern.','Bei stiller Selbstfinanzierung kann ein niedriger ausgewiesener Gewinn die Ausschüttung verringern.','Selbstfinanzierung garantiert einen gleich hohen Bestand an liquiden Mitteln.'],[
+ 'Gewinnrücklagen sind in der Bilanz ausgewiesen.','Stille Reserven sind nicht unmittelbar aus der Bilanz ersichtlich.','Bei stiller Selbstfinanzierung kann ein niedriger ausgewiesener Gewinn die Ausschüttung verringern.'],'Offen: ausgewiesene Gewinne werden einbehalten. Still: stille Reserven ermöglichen Gewinneinbehaltung. Keine zusätzlichen Einlagen; Gewinn ist nicht automatisch Liquidität.')),
+ 'c5-1':changed('c5-1',m(1,'Welche Aussagen zur Kapitalfreisetzung sind richtig?',[
+ 'Abschreibungsgegenwerte müssen über Kundenzahlungen zurückfließen, damit sie zur Finanzierung genutzt werden können.','Abschreibungen erhöhen bei ihrer Buchung unmittelbar das Bankguthaben.','Der Anlagenverkauf zum Buchwert erhöht nicht das Eigenkapital.','Bei der Kapitalfreisetzung kann bereits gebundenes Kapital wieder verfügbar werden.','Kapitalfreisetzung erfordert stets neue Gläubiger.'],[
+ 'Abschreibungsgegenwerte müssen über Kundenzahlungen zurückfließen, damit sie zur Finanzierung genutzt werden können.','Der Anlagenverkauf zum Buchwert erhöht nicht das Eigenkapital.','Bei der Kapitalfreisetzung kann bereits gebundenes Kapital wieder verfügbar werden.'],'Kapitalfreisetzung: vorhandenes Kapital wird verfügbar. Abschreibungsbuchung ist keine Einzahlung; Anlagenverkauf zum Buchwert ist ein Aktivtausch.')),
+ 'c5-5':changed('c5-5',match(1,'Ordnen Sie die beschriebenen Finanzierungseffekte den Fachbegriffen zu.',[
+ ['Eingenommener Gegenwert des laufenden Werteverzehrs einer Anlage',A],['Verkauf einer Anlage zum Buchwert',V],['Einbehaltener ausgewiesener Veräußerungsgewinn',O],['Einbehaltene Gewinne durch Bildung stiller Reserven',S]],'Abschreibungsrückflüsse und Vermögensumschichtung: Kapitalfreisetzung. Einbehaltene ausgewiesene Gewinne und stille Gewinneinbehaltung: Eigenfinanzierung.')),
+ 'c5-6':changed('c5-6',match(1,'Ordnen Sie die Merkmale der Abschreibungsfinanzierung und der Vermögensumschichtung zu.',[
+ ['Verkauf eines entbehrlichen Anlagegegenstands zum Buchwert',V],['Laufender Rückfluss von Abschreibungsgegenwerten über Kundenzahlungen',A],['Freisetzung bereits gebundenen Kapitals ohne Eigenkapitalerhöhung','Beide'],['Die Rückflüsse des jährlichen Werteverzehrs sollen für späteren Anlagenersatz verfügbar bleiben',A]],'Beide Formen sind Kapitalfreisetzung. Die erste setzt einen Verkauf voraus; die zweite nutzt über Umsatzeinzahlungen zurückgeflossene Abschreibungsgegenwerte.')),
+ 'c6-6':changed('c6-6',match(1,'Ordnen Sie die Definitionen zu. Unterscheiden Sie Bilanzpositionen von verfügbaren Zahlungsmitteln.',[
+ ['Ausgewiesene einbehaltene Gewinne als Eigenkapital','Gewinnrücklage'],['Fremdkapitalposition für ungewisse Verpflichtungen','Rückstellung'],['Fähigkeit, fällige Zahlungsverpflichtungen zu erfüllen','Liquidität'],['Eingenommene Mittel für Verpflichtungen, die erst später bezahlt werden','Rückstellungsfinanzierung']], 'Gewinnrücklage und Rückstellung sind Bilanzpositionen; Liquidität betrifft die Zahlungsfähigkeit. Rückstellungsfinanzierung nutzt vorübergehend verfügbare Mittel.')),
+ 'c8-5':changed('c8-5',match(1,'Ordnen Sie die Maßnahmen bei einer ordentlichen Kapitalerhöhung ihrem Zweck zu.',[
+ ['Beschluss der Hauptversammlung','Kapitalerhöhung beschließen'],['Zeichnung und Einlagen gegen junge Aktien','Neues Eigenkapital zuführen'],['Eintragung der Durchführung ins Handelsregister','Kapitalerhöhung rechtlich wirksam werden lassen']], 'Beschluss nach § 182 AktG; Einlagen gegen neue Aktien; Wirksamkeit mit Eintragung der Durchführung nach § 189 AktG.')),
+ 'c8-6':changed('c8-6',m(1,'Welche Aussagen zur Finanzierung einer AG sind richtig?',[
+ 'Eine ordentliche Kapitalerhöhung gegen Einlagen setzt einen Hauptversammlungsbeschluss voraus.','Die Hauptversammlung muss grundsätzlich jeden Kreditvertrag genehmigen.','Der Handel mit bereits ausgegebenen Aktien führt der AG nicht automatisch Kapital zu.','Die Durchführung einer ordentlichen Kapitalerhöhung wird mit ihrer Eintragung ins Handelsregister wirksam.','Gewinnrücklagen sind Fremdkapital.'],[
+ 'Eine ordentliche Kapitalerhöhung gegen Einlagen setzt einen Hauptversammlungsbeschluss voraus.','Der Handel mit bereits ausgegebenen Aktien führt der AG nicht automatisch Kapital zu.','Die Durchführung einer ordentlichen Kapitalerhöhung wird mit ihrer Eintragung ins Handelsregister wirksam.'],'Ordentliche Kapitalerhöhung: § 182 und § 189 AktG. Kreditaufnahme grundsätzlich Vorstand; Gewinnrücklagen sind Eigenkapital.')),
+ 'c3-6':changed('c3-6',m(1,'Welche Aussagen zur Eigenkapitalbasis und zur Beteiligungsfinanzierung treffen zu?',[
+ 'Einlagen erhöhen bei sonst unveränderten Verhältnissen das Eigenkapital.','Die Eigenkapitalquote gibt den Anteil des Eigenkapitals am Gesamtkapital an.','Eine bessere Eigenkapitalbasis kann die Kreditwürdigkeit stärken.','Junge Aktien müssen wie ein Darlehen zu festen Terminen zurückgezahlt werden.','Eine höhere Eigenkapitalquote garantiert jederzeitige Zahlungsfähigkeit.'],[
+ 'Einlagen erhöhen bei sonst unveränderten Verhältnissen das Eigenkapital.','Die Eigenkapitalquote gibt den Anteil des Eigenkapitals am Gesamtkapital an.','Eine bessere Eigenkapitalbasis kann die Kreditwürdigkeit stärken.'],'Beteiligung stärkt das Eigenkapital. Eigenkapitalquote = Eigenkapital ÷ Gesamtkapital · 100. Liquidität hängt von fälligen Zahlungen und verfügbaren Mitteln ab.')),
+ 'c7-10':changed('c7-10',match(1,'Ordnen Sie die Kriterien einer Finanzierungsentscheidung den passenden Fragen zu.',[
+ ['Liquidität','Können fällige Zahlungen geleistet werden?'],['Stabilität','Ist die Kapitalstruktur langfristig tragfähig?'],['Rentabilität','Wie hoch ist der Ertrag im Verhältnis zum Kapitaleinsatz?'],['Einfluss','Ändern sich die Mitspracherechte?'],['Kapitalbedarf','Wie viele Mittel werden für das Vorhaben benötigt?']], 'Die Eignung einer Finanzierung hängt von mehreren Kriterien ab; keine Finanzierungsart ist in jeder Situation optimal.')),
+ 'extra-entscheidung-4':changed('extra-entscheidung-4',match(1,'Ordnen Sie die typischen Finanzierungsrisiken zu.',[
+ ['Kreditfinanzierung','Zins- und Tilgungszahlungen auch bei schlechter Geschäftslage'],['Beteiligungsfinanzierung','Möglicher Einflussverlust bisheriger Gesellschafter'],['Rückstellungsfinanzierung','Spätere Verpflichtungen müssen rechtzeitig bezahlt werden'],['Abschreibungsfinanzierung','Mittel können für den späteren Anlagenersatz fehlen'],['Selbstfinanzierung','Geringere Ausschüttungen und begrenzte verfügbare Gewinne']], 'Die Risiken unterscheiden sich: feste Zahlungsverpflichtungen, Einflussverlust, Fälligkeit, Ersatzbedarf und begrenztes Finanzierungsvolumen.')),
+ 'c2-12':changed('c2-12',m(1,'Welche Aussagen unterscheiden Leasing und einen kreditfinanzierten Kauf?',[
+ 'Leasing ermöglicht Nutzung gegen vereinbarte Raten.','Beim kreditfinanzierten Kauf erwirbt das Unternehmen grundsätzlich den Gegenstand.','Ein Leasingvertrag bedeutet automatisch den Erwerb von Gesellschaftsanteilen.','Beide Varianten können laufende Zahlungsverpflichtungen verursachen.','Beim Leasing erwirbt das Unternehmen stets sofort das Eigentum.'],[
+ 'Leasing ermöglicht Nutzung gegen vereinbarte Raten.','Beim kreditfinanzierten Kauf erwirbt das Unternehmen grundsätzlich den Gegenstand.','Beide Varianten können laufende Zahlungsverpflichtungen verursachen.'],'Leasing: Nutzung ohne automatischen Eigentumserwerb. Kreditfinanzierter Kauf: Anschaffung und Rückzahlungsverpflichtung. Beide Varianten belasten die Liquidität.')),
+ 'c3-4':changed('c3-4',free(3,'Zwei Anleger kaufen und verkaufen bereits ausgegebene Aktien der UrbanVolt AG. Ein Mitschüler ordnet diesen Vorgang als Außen- und Eigenfinanzierung der AG ein. Beurteilen Sie diese Zuordnung und grenzen Sie den Vorgang von einer Ausgabe junger Aktien ab.','Der Handel mit bestehenden Aktien ist keine Finanzierung der AG: Der Kaufpreis fließt an den bisherigen Aktionär. Erst die Ausgabe neuer Aktien gegen Einlagen führt der AG neues Eigenkapital von außen zu.')),
+ 'c2-10':changed('c2-10',q(2,'Eine Fahrradwerkstatt muss Material heute bezahlen. Kundenzahlungen treffen verlässlich in wenigen Tagen ein. Die Bank bietet einen kurzfristigen Kredit an. Eine neue Beteiligung wäre ebenfalls möglich, frei verfügbare Gewinne fehlen. Welche Finanzierung ist unter diesen Bedingungen am besten geeignet?',[K,B,O,L],K,'Kreditfinanzierung: kurzfristig verfügbar und nach Kundenzahlung rückführbar. Eine Beteiligung wäre für diesen vorübergehenden Engpass meist unverhältnismäßig.')),
+ 'c5-b':{...caseSet('c5-b','Bonus: Ein Betrieb finanziert seinen Ausbau durch mehrere Maßnahmen. Ordnen Sie die Maßnahmen nach Kapitalherkunft und Kapitalart zu.',[
+ ['Eingenommene Abschreibungsgegenwerte von 20.000 €',axes[4]],['Verkauf einer Anlage zum Buchwert von 15.000 €',axes[4]],['Einbehaltener Gewinn von 10.000 € aus dem Verkauf einer anderen Anlage',axes[0]],['Zusätzliches Darlehen der Hausbank',axes[3]]], 'Abschreibungsgegenwerte und Verkauf zum Buchwert: innen/Kapitalfreisetzung. Einbehaltener Veräußerungsgewinn: innen/eigen. Darlehen: außen/fremd.'),bonus:true}
+});
+replacements['c7-13']=changed('c7-13',free(3,'Ein Reparaturdienst braucht einen teuren, dauerhaft benötigten Prüfstand. Liquide Gewinne fehlen. Stabile Einzahlungen decken nachweislich die Kreditraten; die Inhaber möchten keine neuen Gesellschafter. Beurteilen Sie Kredit- und Beteiligungsfinanzierung und begründen Sie Ihre Empfehlung anhand der Fallmerkmale.','Kreditfinanzierung ist naheliegend: Die regelmäßigen Zahlungen sind tragbar, der Prüfstand wird dauerhaft benötigt und die Inhaber behalten ihre Beteiligungsrechte. Risiko: Zins und Tilgung bleiben auch bei schlechterer Geschäftslage fällig. Eine Beteiligung würde die Eigenkapitalbasis stärken, widerspricht aber dem Wunsch nach unveränderten Mitspracherechten.'));
+replacements['c7-10']=changed('c7-10',m(1,'Welche Grundsätze helfen bei der Auswahl einer Finanzierung?',[
+ 'Die Dauer der Kapitalverfügbarkeit sollte zum Finanzierungsbedarf passen.','Fällige Zahlungsverpflichtungen müssen durch verfügbare Mittel gedeckt werden können.','Die Finanzierung mit den niedrigsten Zinsen ist immer die beste Lösung.','Mitspracherechte und Kapitalstruktur können für die Entscheidung wichtig sein.','Ein hoher Gewinn ersetzt eine Liquiditätsplanung.'],['Die Dauer der Kapitalverfügbarkeit sollte zum Finanzierungsbedarf passen.','Fällige Zahlungsverpflichtungen müssen durch verfügbare Mittel gedeckt werden können.','Mitspracherechte und Kapitalstruktur können für die Entscheidung wichtig sein.'],'Neben Finanzierungskosten sind Dauer des Kapitalbedarfs, Zahlungsfähigkeit, Stabilität und Einfluss zu berücksichtigen. Gewinn ist nicht automatisch Liquidität.'));
+const pick=id=>replacements[id]||{...original(id)};
+const kept=Object.entries(selected).flatMap(([id,items])=>items.map(n=>pick(id+'-'+n)));
+for(const q of kept){if(q.type==='single'&&q.options===axes&&!q.p.includes('Ordnen Sie'))q.p+=' Ordnen Sie die Kapitalherkunft und die Art der Finanzierung zu.';if(q.type==='match'&&q.pairs.every(p=>axes.includes(p[1])))q.options=axes;}
+// Existing solutions that name a specific credit instrument may give the term as an optional hint only.
+for(const q of kept){
+ if(q.id==='c2-10')q.solution='Kreditfinanzierung: kurzfristig verfügbares Fremdkapital, nach Kundenzahlung rückführbar. Dauerhafte Beteiligung wäre unverhältnismäßig. Ein Kontokorrentkredit ist ein möglicher Fachbegriff (Glossar).';
+ if(q.id==='extra-entscheidung-7')q.solution='Kreditfinanzierung ist bei sicherem und zeitnahem Zahlungseingang naheliegend: kurzfristig verfügbar, nach Kundenzahlung rückführbar, keine neuen Mitspracherechte. Zinskosten und Rückzahlungsrisiko berücksichtigen. Beteiligungsfinanzierung ist für einen nur vorübergehenden Engpass meist aufwendiger und langfristiger als nötig. Bei unsicherem Zahlungseingang dauerhafte Kapitalbasis prüfen. Fachbegriff zum Nachschlagen: Kontokorrentkredit.';
+ if(q.id==='c7-b')q.solution='Material: kurzfristiger Bankkredit oder Zahlungsaufschub durch Lieferanten bei sicheren baldigen Zahlungseingängen. Halle: langfristiges Darlehen oder Beteiligung, abhängig von tragfähigen Zahlungen und gewünschten Mitspracherechten. Transporter: Leasing bei zeitlich begrenztem Bedarf. Liquiditätsreserve und Gesamtkosten prüfen.';
+ if(q.id==='c9-11')q.solution='Kreditfinanzierung: kurzfristig verfügbar, bei Kundenzahlung rückführbar. Kapitalerhöhung: dauerhaft, aufwendiger und möglicherweise Einflussverlust. Zinskosten und rechtzeitige Rückzahlung beachten. Fachbegriff zum Nachschlagen: Kontokorrentkredit.';
+}
+const selectBlock=(id,title,source,filter)=>({...source,id,title,questions:kept.filter(filter),bonus:null});
+const from=(...ids)=>q=>ids.some(id=>q.id.startsWith(id+'-'));
+const baseId=q=>q.id.replace(/-v13$/,'');
+const decisionIds=new Set(kept.filter(q=>(q.afb===3||['c2-10','c2-12'].includes(baseId(q))||from('c7','extra-entscheidung')(q)&&!['c7-5','c7-6','c7-7','c7-8','extra-entscheidung-5','extra-entscheidung-6'].includes(baseId(q)))&&!['c1-8','c3-4'].includes(baseId(q))).map(q=>q.id));
+// Legal knowledge stays at the level of the original financing exercises, not the next unit on loans.
+const isTest=from('c9');const isDecision=q=>!isTest(q)&&decisionIds.has(q.id);const isClassify=q=>!isTest(q)&&!isDecision(q);
+const by=(filter,...ids)=>q=>filter(q)&&from(...ids)(q);
+const basicLearn=modules[0];
+const creditLearn={...modules[1],learn:modules[1].learn.map(([t,d])=>t==='Kreditformen'?[t,'<b>Bankkredit</b>: Geld von der Bank. <b>Lieferantenkredit</b>: Zahlungsaufschub durch einen Lieferanten. <b>Kontokorrentkredit</b>: vereinbarte Überziehung des Geschäftskontos. <b>Anleihe</b>: Schuldverschreibung. Für die Einordnung genügt: Alle vier zählen zur Außen- und Fremdfinanzierung. Einzelheiten zu Darlehensarten und Kreditberechnungen sind freiwillig im Glossar nachschlagbar.']: [t,d])};
+const classificationSections=[
+ selectBlock('c1','Kapitalherkunft und Kapitalart',basicLearn,by(isClassify,'c1')),
+ selectBlock('c2','Kreditfinanzierung und Sonderformen',creditLearn,by(isClassify,'c2','extra-extern')),
+ selectBlock('c3','Beteiligungsfinanzierung',modules[2],by(isClassify,'c3')),
+ selectBlock('c4','Offene und stille Selbstfinanzierung',modules[3],by(isClassify,'c4')),
+ selectBlock('c6','Rückstellungen und Rückstellungsfinanzierung',modules[5],by(isClassify,'c6')),
+ selectBlock('c5','Kapitalfreisetzung',modules[4],by(isClassify,'c5')),
+ selectBlock('mixed','Gemischte Fälle: alle Finanzierungsarten',{learn:[],lead:''},by(isClassify,'extra-intern','c7','extra-entscheidung')),
+ selectBlock('c8','Ergänzung: Entscheidungen in der AG',modules[7],by(isClassify,'c8'))
+];
+const decisionSections=[
+ selectBlock('c7','Kriterien und Zielkonflikte',modules[6],q=>isDecision(q)&&['c7-1','c7-10','c7-12','c7-16','extra-entscheidung-4'].includes(baseId(q))),
+ selectBlock('decision-external','Kredit oder Beteiligung? Nutzung statt Kauf?',{learn:[],lead:''},by(isDecision,'c2','c3','extra-extern')),
+ selectBlock('decision-internal','Eigene Mittel nutzen und Risiken abwägen',{learn:[],lead:''},by(isDecision,'c1','c4','c5','c6','extra-intern')),
+ selectBlock('decision-mixed','Komplexe Finanzierungsentscheidungen',{learn:[],lead:''},q=>isDecision(q)&&from('c7','extra-entscheidung')(q)&&!['c7-1','c7-10','c7-12','c7-16','extra-entscheidung-4'].includes(baseId(q))),
+ selectBlock('decision-ag','Rechtliche Rahmenbedingungen bei der AG',{learn:[],lead:''},by(isDecision,'c8')),
+ {...selectBlock('c9','Abschlusstest: Finanzierungsberatung',modules[8],isTest),test:true}
+];
+export const chapters=[
+ group('c1','Finanzierungsarten unterscheiden und zuordnen','🧭','Sie arbeiten im Finanzteam der UrbanVolt AG. Ordnen Sie konkrete Fälle nach Kapitalherkunft (innen / außen) und Kapitalart (Eigenfinanzierung / Fremdfinanzierung / Kapitalfreisetzung) ein. Bestimmen Sie auch die genaue Finanzierungsart.',classificationSections.filter(s=>s.questions.length)),
+ group('c7','Finanzierungsarten beurteilen','🎯','Wählen Sie für betriebliche Situationen passende Finanzierungsarten aus. Vergleichen Sie Alternativen und begründen Sie Ihre Empfehlung anhand von Liquidität, Stabilität, Kosten, Kapitalbedarf und Einfluss. Der Abschlusstest folgt am Ende.',decisionSections.filter(s=>s.questions.length))
+];
+export const chapterRoute=id=>({c2:'c1',c3:'c1',c4:'c1',c5:'c1',c6:'c1',c8:'c1',c9:'c7'}[id]||id);
 export const questions=chapters.flatMap(c=>c.questions);
 export const core=questions.filter(q=>!q.bonus);
-export const competencies=['Ich kann Innen- und Außenfinanzierung unterscheiden.','Ich kann Eigenfinanzierung, Fremdfinanzierung und Kapitalfreisetzung unterscheiden.','Ich kann konkrete Fälle den Finanzierungsarten zuordnen.','Ich kann Kreditformen und Sonderformen unterscheiden.','Ich kann Beteiligungs- und Selbstfinanzierung erklären.','Ich kann Abschreibungsfinanzierung, Vermögensumschichtung und Rückstellungsfinanzierung unterscheiden.','Ich kann die Ziele der Finanzierung und Zielkonflikte erläutern.','Ich kann passende Finanzierungsarten auswählen und begründen.','Ich kann die Grundregeln der ordentlichen Kapitalerhöhung anwenden.'];
+export const testQuestions=questions.filter(isTest);
+export const archivedQuestions=originalQuestions.filter(q=>!questions.some(a=>a.id===q.id));
+export const allQuestions=[...questions,...archivedQuestions];
+export const competencies=['Ich kann Innen- und Außenfinanzierung unterscheiden.','Ich kann Eigenfinanzierung, Fremdfinanzierung und Kapitalfreisetzung unterscheiden.','Ich kann konkrete Fälle den Finanzierungsarten zuordnen.','Ich kann Kreditformen und Sonderformen grundsätzlich einordnen.','Ich kann Beteiligungs- und Selbstfinanzierung erklären.','Ich kann Abschreibungsfinanzierung, Vermögensumschichtung und Rückstellungsfinanzierung unterscheiden.','Ich kann die Ziele der Finanzierung und Zielkonflikte erläutern.','Ich kann passende Finanzierungsarten auswählen und begründen.','Ich kann die Grundregeln der ordentlichen Kapitalerhöhung anwenden.'];
 export const shop=[{id:'pilot',kind:'avatar',icon:'🧑‍🚀',name:'Orbit-Pilot',cost:120},{id:'robot',kind:'avatar',icon:'🤖',name:'Volt-Roboter',cost:220},{id:'fox',kind:'avatar',icon:'🦊',name:'Finanzfuchs',cost:320},{id:'crown',kind:'outfit',icon:'👑',name:'Strategiekrone',cost:160},{id:'cap',kind:'outfit',icon:'🧢',name:'Start-up-Cap',cost:80},{id:'medal',kind:'outfit',icon:'🎖️',name:'Analyseorden',cost:240},{id:'cat',kind:'pet',icon:'🐈',name:'Börsenkatze',cost:100},{id:'owl',kind:'pet',icon:'🦉',name:'Bilanz-Eule',cost:180},{id:'dragon',kind:'pet',icon:'🐉',name:'Kapitaldrache',cost:300},{id:'spark',kind:'outfit',icon:'✨',name:'Neon-Aura',cost:200}];
 export const blank=()=>({schemaVersion:2,answers:{},check:{},owned:[],equipped:{},last:'c1'});
 const recheckIds=['c1-2','c5-8','c7-7','c9-1','c9-12'];
@@ -198,7 +332,7 @@ export function migrateState(s){
  if(!s||typeof s!=='object'||s.schemaVersion===2)return s||blank();
  const next={...s,schemaVersion:2,answers:{...s.answers}};
  for(const id of recheckIds){const r=next.answers[id];if(!r)continue;
- const q=questions.find(q=>q.id===id);
+ const q=allQuestions.find(q=>q.id===id);
  let value=r.value;
  if(q.type==='match'&&Array.isArray(value))value=q.pairs.map((_,i)=>value[i]??'');
  next.answers[id]={...r,value,status:'draft',revealed:false,seen:false,...(r.rewarded?{rewardValue:r.rewardValue??r.value}:{}),updated:true};
@@ -207,7 +341,7 @@ export function migrateState(s){
 }
 export function parseNumber(v){let s=String(v).trim().replace(/\s/g,'').replace(/[€%]/g,'');if(!s)return NaN;if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');else if(/^[-+]?\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');return /^[-+]?\d+(?:\.\d+)?$/.test(s)?Number(s):NaN;}
 export function correct(q,v){if(q.type==='free')return false;if(q.type==='number')return Number.isFinite(parseNumber(v))&&Math.abs(parseNumber(v)-q.answer)<0.00001;if(q.type==='single')return v===q.answer;if(q.type==='multi')return Array.isArray(v)&&v.length===q.answer.length&&q.answer.every(a=>v.includes(a));if(q.type==='match')return Array.isArray(v)&&v.length===q.pairs.length&&q.pairs.every((a,i)=>v[i]===a[1]);if(q.type==='order')return Array.isArray(v)&&v.length===q.answer.length&&q.answer.every((a,i)=>v[i]===a);return false;}
-export const earned=s=>questions.reduce((sum,q)=>sum+(s.answers[q.id]?.rewarded?(q.afb*10+(q.bonus?15:0)):0),0);
+export const earned=s=>allQuestions.reduce((sum,q)=>sum+(s.answers[q.id]?.rewarded?(q.afb*10+(q.bonus?15:0)):0),0);
 export const spent=s=>shop.filter(x=>s.owned.includes(x.id)).reduce((sum,x)=>sum+x.cost,0);
 export const done=(s,q)=>['correct','self'].includes(s.answers[q.id]?.status);
-export const stats=s=>({done:core.filter(q=>done(s,q)).length,total:core.length,attempted:questions.filter(q=>s.answers[q.id]?.attempted).length,auto:questions.filter(q=>s.answers[q.id]?.status==='correct').length,self:questions.filter(q=>s.answers[q.id]?.status==='self').length,xp:earned(s),test:chapters.at(-1).questions.filter(q=>done(s,q)).length});
+export const stats=s=>({done:core.filter(q=>done(s,q)).length,total:core.length,attempted:questions.filter(q=>s.answers[q.id]?.attempted).length,auto:questions.filter(q=>s.answers[q.id]?.status==='correct').length,self:questions.filter(q=>s.answers[q.id]?.status==='self').length,xp:earned(s),test:testQuestions.filter(q=>done(s,q)).length});

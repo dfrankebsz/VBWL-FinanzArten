@@ -1,8 +1,8 @@
 # FinanzMission – Lernkurs Finanzierungsarten
 
-**Version 1.2 · 02.12.2026 · Klasse 13, Leistungskurs Wirtschaft**
+**Version 1.3 · 04.12.2026 · Klasse 13, Leistungskurs Wirtschaft**
 
-Ein responsiver Lernkurs für Netlify mit 112 Aufgaben, darunter 104 reguläre Aufgaben (inkl. 12 Testaufgaben) und 8 Bonusaufgaben. Ohne externe Datenbank, ohne Supabase und ohne allgemeine AUTH-Variable. Die Aufgaben sind ohne Anmeldung vollständig nutzbar.
+Ein responsiver Lernkurs für Netlify mit 78 aktive Aufgaben, darunter 72 reguläre Aufgaben (inkl. 8 Testaufgaben) und 6 Bonusaufgaben. Ohne externe Datenbank, ohne Supabase und ohne allgemeine AUTH-Variable. Die Aufgaben sind ohne Anmeldung vollständig nutzbar.
 
 ## 1. Veröffentlichung auf GitHub und Netlify
 
@@ -30,9 +30,9 @@ Netlify-Referenzen:
 
 **Wichtig:** Verwenden Sie für reale Schülerkonten erst die Produktiv-URL, nachdem Sie die unten aufgeführte Abnahme durchgeführt und die Datenschutzinformationen der Schule ergänzt haben. Netlify-Kontingente und Kosten richten sich nach dem gewählten Tarif; Functions und Blob-Speicher können bei intensiver Nutzung Kontingente beanspruchen.
 
-## Aktualisierung eines bestehenden Projekts (Version 1.2)
+## Aktualisierung eines bestehenden Projekts (Version 1.3)
 
-Ersetzen Sie die Projektdateien im bestehenden GitHub-Repository durch diese Version und lösen Sie ein neues Netlify-Deployment aus. Die Variable `TEACHER_CODE` und der Blob-Speicher `finanzmission-v1` bleiben unverändert. Kein SQL und kein Datenbank-Reset nötig. Alle 96 bisherigen Aufgaben behalten ihre IDs, Inhalte und XP-Werte. Die neue Version ergänzt 16 Aufgaben und fasst neun Kapitel zu fünf Kapiteln zusammen. Die bisherigen Antworten, XP, Gegenstände und Selbsteinschätzungen bleiben erhalten; die Fortschrittsquote kann wegen der zusätzlichen Aufgaben sinken. Alte Kapitel-Links werden den neuen Kapiteln zugeordnet. Beim direkten Update von Version 1.0 greift weiterhin die fachliche Migration aus Version 1.1: Fünf geänderte Aufgaben (c1-2, c5-8, c7-7, c9-1, c9-12) werden erneut geöffnet, bisherige XP bleiben erhalten. Nach dem Deploy alle geöffneten Browser neu laden. Die lokale API verwendet für Tests einen simulierten Blob-Speicher.
+Ersetzen Sie die Projektdateien im bestehenden GitHub-Repository durch diese Version und lösen Sie ein neues Netlify-Deployment aus. Die Variable `TEACHER_CODE` und der Blob-Speicher `finanzmission-v1` bleiben unverändert. Kein SQL und kein Datenbank-Reset nötig. Version 1.3 reduziert den aktiven Bestand von 112 auf 78 Aufgaben (−30,4 %) und bündelt ihn in zwei Kapitel. Unveränderte Aufgaben behalten ihre IDs. Aufgaben mit geändertem Antwortformat oder veränderter Bewertung erhalten neue IDs. Antworten auf entfernte oder ersetzte Aufgaben werden im bisherigen Lernstand archiviert; bereits erworbene XP und Gegenstände bleiben erhalten. Archivierte Aufgaben zählen nicht mehr zum aktiven Fortschritt, bleiben jedoch in der PDF-Ausgabe und der Lehrerdetailansicht sichtbar. Dadurch kann sich die Fortschrittsquote ändern und überarbeitete Fälle müssen ggf. erneut bearbeitet werden. Alte Kapitel-Links werden zugeordnet. Die fachliche Migration aus Version 1.1 bleibt für ältere Lernstände erhalten. Nach dem Deploy alle geöffneten Browser neu laden. Die lokale API verwendet für Tests einen simulierten Blob-Speicher.
 
 ## 2. Unterricht und Zugang
 
@@ -47,16 +47,15 @@ Ersetzen Sie die Projektdateien im bestehenden GitHub-Repository durch diese Ver
 
 | Kapitel | Schwerpunkt | Reguläre Aufgaben | Bonus |
 |---|---|---:|---:|
-| 1 | Grundlagen und Fallzuordnung | 8 | 1 |
-| 2 | Außenfinanzierung: Kredit, Beteiligung, Sonderformen und AG-Recht | 32 | 3 |
-| 3 | Innenfinanzierung und Kapitalfreisetzung | 28 | 3 |
-| 4 | Finanzierungsentscheidungen beurteilen | 24 | 1 |
-| 5 | Abschlusstest | 12 | – |
-| **Gesamt** | | **104** | **8** |
+| 1 | Finanzierungsarten unterscheiden und zuordnen | 43 | 1 |
+| 2 | Finanzierungsarten beurteilen (inkl. 8 Aufgaben im Abschlusstest) | 29 | 5 |
+| **Gesamt** | | **72** | **6** |
 
-Die Verteilung der regulären Aufgaben ist AFB I: 26 (25 %), AFB II: 52 (50 %), AFB III: 26 (25 %). Je Kapitel mindestens zwei reguläre Aufgaben pro AFB; Bonus nur AFB II/III. Die Verteilung steht ausschließlich hier, nicht in der Schüleransicht. Einzelne Aufgaben sind mit ihrem AFB gekennzeichnet.
+Die Kürzung betrifft alle fünf ursprünglichen Kapitel der Version 1.2: 9 → 6, 35 → 25, 31 → 22, 25 → 17, 12 → 8 Aufgaben. Danach erfolgt die thematische Neusortierung. Die Verteilung der regulären Aufgaben bleibt AFB I: 18 (25 %), AFB II: 36 (50 %), AFB III: 18 (25 %). Je Kapitel mindestens zwei reguläre Aufgaben pro AFB; Bonus nur AFB II/III. Die Verteilung steht ausschließlich hier, nicht in der Schüleransicht. Einzelne Aufgaben sind mit ihrem AFB gekennzeichnet.
 
-Die Aufgaben stehen im Vordergrund. Aufklappbare Trainingsblöcke erleichtern die Orientierung innerhalb der fünf Kapitel; die Theorie ist je Block bei Bedarf abrufbar. Die sechs Schieberegler-Simulationen wurden entfernt. Das anklickbare Schaubild zur Systematik und die statischen Ablaufdiagramme bleiben erhalten. Die 16 neuen Aufgaben erweitern Fallzuordnungen, Auswahlentscheidungen und begründete Beurteilungen; die Startseite bietet einen Direktzugang zum Entscheidungstraining.
+Schwerpunkt sind konkrete Fälle: Kapitalherkunft (innen/außen), Kapitalart (Eigen/Fremd/Kapitalfreisetzung), genaue Finanzierungsart und begründete Finanzierungsentscheidungen. Einfache Einzelwissensfragen und isolierte Rechenübungen sind reduziert bzw. durch Mehrfachauswahl und Zuordnungen ersetzt worden. Die Aufgaben stehen im Vordergrund; aufklappbare Trainingsblöcke sind keine zusätzlichen Kapitel. Die Theorie ist bei Bedarf abrufbar. Die Regler-Simulationen bleiben entfernt. Der Abschlusstest ist der letzte Aufgabenblock in Kapitel 2.
+
+**Abgrenzung zur folgenden Unterrichtseinheit:** Grundlage für die Abgrenzung ist `Darlehen_2026_Skript(1).pdf` (S. 2–9, 11–21 und 23–38). Kontokorrent- und Lieferantenkredite werden nur in ihrer Grundbedeutung verwendet, bei Bedarf direkt im Fall erklärt. Die konkreten Darlehensarten, Kreditsicherheiten, Disagio, Effektivzins sowie Zins- und Tilgungspläne werden nicht vorausgesetzt oder abgefragt. Im durchsuchbaren Glossar steht eine gesonderte, freiwillige Rubrik „Darlehen und Kredite – Ausblick“ mit 53 Begriffseinträgen. Die ausführliche Erarbeitung und Berechnung bleibt der nächsten Unterrichtseinheit vorbehalten.
 
 Roter Faden: fiktive UrbanVolt AG in Leipzig (E-Bike-Reparaturstationen und Ladeboxen). Aufgaben mit klaren Rahmenbedingungen haben automatisch überprüfbare Lösungen; Beurteilungen mit mehreren vertretbaren Alternativen werden als Freitext selbst bewertet. Die Musterlösungen bleiben bis zur Bestätigung verborgen. Die Lösungsschlüssel liegen im Browser, weil der Kurs auch im Gastbetrieb funktionieren soll. Daher ist der Abschlusstest ein Lern- und Selbstkontrolltest, keine manipulationssichere Klausur.
 
@@ -69,7 +68,7 @@ Reale Praxisfälle (im Kurs ausdrücklich als solche gekennzeichnet):
 - DEUTZ AG, 15.09.2026, neue Aktien gegen Bareinlagen (Ausnutzung genehmigten Kapitals; nicht mit dem ordentlichen Verfahren gleichsetzen): https://www.eqs-news.com/de/news/ad-hoc/x/92e4ec9b-0634-496e-9051-c7f4ca48d464
 - Gesetzliche Grundlagen: §§ 58, 76, 119, 150, 182, 189 AktG, https://www.gesetze-im-internet.de/aktg/
 
-Alle anderen Unternehmensfälle und Zahlen sind didaktisch konstruierte Beispiele, keine Behauptungen über reale Firmen. Es werden keine Inhalte außerhalb der vereinbarten Finanzierungsarten vertieft. Die neu eingefügten kurzen Rechnungen veranschaulichen die enthaltenen Zusammenhänge.
+Alle anderen Unternehmensfälle und Zahlen sind didaktisch konstruierte Beispiele, keine Behauptungen über reale Firmen. Es werden keine Inhalte außerhalb der vereinbarten Finanzierungsarten vertieft. Die verbliebenen kurzen Rechnungen innerhalb begründeter Fälle veranschaulichen die enthaltenen Zusammenhänge. Das Darlehensskript dient nur als Grundlage für den Glossarausblick und die Stoffabgrenzung.
 
 ## 4. Technische Struktur
 
@@ -79,6 +78,7 @@ public/
   style.css          Responsive Ansicht, Drucklayout
   course.mjs         Kapitel, Aufgaben, Lösungsschlüssel, XP-Regeln
   app.mjs            Darstellung, Interaktion, Speicherung, Lehreransicht
+  glossary.mjs       Grundbegriffe und freiwilliger Darlehensausblick
 netlify/
   functions/api.mjs  Netlify-Function, produktiver Blob-Speicher
   lib/server.mjs     Authentifizierung, Datenvalidierung, Klassenverwaltung
@@ -101,7 +101,7 @@ node tests/local-preview.mjs
 
 Die Vorschau öffnet sich unter `http://localhost:8765`. Der **ausschließlich lokale** Testcode lautet `LocalPreview-Teacher-42`. Daten dieser Vorschau sind flüchtig (nur RAM), werden beim Beenden gelöscht und gehören nicht in den Schulbetrieb. Für eine rein statische Vorschau im Gastmodus kann alternativ `npm run preview` verwendet werden, wenn Python 3 installiert ist.
 
-Die Inhaltsprüfung validiert 112 eindeutige Aufgaben, den AFB-Schlüssel, mindestens zwei Aufgaben je AFB und Kapitel, Musterlösungen und die automatischen Lösungsschlüssel. Die API-Tests verwenden einen nachgebildeten Blob-Speicher und prüfen u. a. Registrierung, Login, zweiten Gerätezugang, Fortschritt, Versionskonflikt, Klassentrennung, Lehrerberechtigungen, Reset, Passwortwechsel und Löschung. Die automatisierten Tests und der Build wurden für Version 1.2 erfolgreich ausgeführt. Eine erneute interaktive Browserprüfung konnte wegen einer Zugriffsblockade der lokalen Browserumgebung nicht durchgeführt werden. Native Safari-/iOS-Darstellung, realer Netlify-Blob-Dienst, Produktions-Deploy und System-PDF-Dialog konnten nicht Ende-zu-Ende getestet werden. Die NPM-Registry war aus der Erstellungsumgebung nicht erreichbar; die Netlify-Bibliothek ist auf die verifizierte Version 11.1.12 festgelegt, eine Paketinstallation und Lockdatei waren nicht möglich. Netlify installiert die Abhängigkeit beim Deploy.
+Die Inhaltsprüfung validiert 78 aktive Aufgaben, die AFB-Verteilung, die zwei Kapitel, den integrierten Abschlusstest, Musterlösungen, automatische Lösungsschlüssel, die Kapitalfreisetzung sowie die Stoffabgrenzung und Glossarbegriffe. Die API-Tests verwenden einen nachgebildeten Blob-Speicher und prüfen u. a. Registrierung, Login, zweiten Gerätezugang, Fortschritt, Versionskonflikt, Klassentrennung, Lehrerberechtigungen, Reset, Passwortwechsel, Löschung sowie den Erhalt archivierter Antworten und XP. `npm test` und `npm run build` wurden für Version 1.3 erfolgreich ausgeführt. Eine interaktive Browserprüfung wurde versucht, aber der lokale Seitenaufruf wurde durch die Testumgebung blockiert (`ERR_BLOCKED_BY_ADMINISTRATOR`). Native Safari-/iOS-Darstellung, realer Netlify-Blob-Dienst, Produktions-Deploy und System-PDF-Dialog konnten nicht Ende-zu-Ende getestet werden. Die bestehende Netlify-Abhängigkeit bleibt unverändert; eine produktive Paketinstallation wurde nicht ausgeführt. Netlify installiert die Abhängigkeit beim Deploy.
 
 ## 6. Abnahme vor dem Unterricht
 
